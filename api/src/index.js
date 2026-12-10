@@ -1,1 +1,1 @@
-
+require("./functions/contact");
