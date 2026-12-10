@@ -6,11 +6,16 @@
     <title>Contact</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
+
+<br>
 
 <header>
     <h1>Contact</h1>
 </header>
+
+<br>
 
 <nav>
     <a href="index.html">Home</a>
@@ -21,16 +26,123 @@
     <a href="Contact.html">Contact</a>
 </nav>
 
-<div class="container">
-    <h2>Get in Touch</h2>
-    <p>You can reach Fernando at:</p>
+<br>
 
-    <p><strong>Email:</strong> (add your preferred email)</p>
+<div class="container">
+
+    <h2>Get in Touch</h2>
+
+    <p>
+        Please use the form below to send me a message.
+        I will get back to you as soon as possible.
+    </p>
+
+    <form id="contactForm">
+
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="tel"
+                   id="phone"
+                   name="phone">
+        </div>
+
+        <div class="form-group">
+            <label for="subject">Subject:</label>
+            <input type="text"
+                   id="subject"
+                   name="subject"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message"
+                      name="message"
+                      rows="6"
+                      required></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+
+        <p id="formStatus"></p>
+
+    </form>
+
 </div>
+
+<br>
 
 <footer>
     © 2026 Diban Family
 </footer>
+
+<script>
+
+const form = document.getElementById("contactForm");
+const status = document.getElementById("formStatus");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    status.textContent = "Sending message...";
+
+    const formData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value
+    };
+
+    try {
+
+        const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        if (response.ok) {
+            status.textContent =
+                "Thank you! Your message has been sent successfully.";
+
+            form.reset();
+        }
+        else {
+            status.textContent =
+                "Sorry, your message could not be sent. Please try again.";
+        }
+
+    }
+    catch (error) {
+
+        status.textContent =
+            "Sorry, there was a problem sending your message. Please try again.";
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
